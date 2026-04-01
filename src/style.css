@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* ── Default theme: Caveira Clássica ─────────────────────── */
+:root {
+  --bg: #0a0a0a;
+  --bg-card: #121212;
+  --bg-surface: #1c1c1c;
+  --text: #e0dbd4;
+  --text-muted: #5a5550;
+  --accent: #c0392b;
+  --accent-dim: rgba(192, 57, 43, 0.25);
+  --accent-glow: rgba(192, 57, 43, 0.5);
+  --border: #2a2520;
+  --skull-fill: #d4cdc4;
+  --skull-detail: #a09890;
+  --timer-digit: #e0dbd4;
+  --btn-danger: #7f1d1d;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family:
+    'Segoe UI',
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* Smooth theme transitions */
+body,
+body * {
+  transition:
+    background-color 0.35s ease,
+    border-color 0.35s ease,
+    color 0.35s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
