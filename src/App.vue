@@ -8,6 +8,7 @@ import TimeInput from '@/components/TimeInput.vue'
 import TimerControls from '@/components/TimerControls.vue'
 import SoundManager from '@/components/SoundManager.vue'
 import ThemePicker from '@/components/ThemePicker.vue'
+import ObsIntegration from '@/components/ObsIntegration.vue'
 
 const timer = useTimerStore()
 const sound = useSoundStore()
@@ -81,6 +82,7 @@ function onTimeUpdate(h: number, m: number, s: number) {
       <!-- Settings panels -->
       <section class="settings-section">
         <SoundManager />
+        <ObsIntegration />
         <ThemePicker />
       </section>
     </main>

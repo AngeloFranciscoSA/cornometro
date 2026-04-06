@@ -1,0 +1,16 @@
+{
+  "name": "cornometro-obs-bridge",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bridge local entre OBS e o relay do Cornômetro",
+  "main": "obs-bridge.js",
+  "scripts": {
+    "start": "node obs-bridge.js"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

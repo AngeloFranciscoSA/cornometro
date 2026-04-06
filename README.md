@@ -62,9 +62,46 @@ O projeto está configurado para deploy automático via GitHub Actions ao fazer 
    - **Source**: `GitHub Actions`
 4. O próximo push na `main` fará o deploy automaticamente.
 
-O site ficará disponível em `https://<seu-usuario>.github.io/cornometro/`
+O site está disponível em: **https://angelofranciscosa.github.io/cornometro/**
 
-> Se o nome do repositório for diferente de `cornometro`, altere o campo `base` em `vite.config.ts`.
+---
+
+## OBS Integration — Relay (Cloudflare Workers)
+
+Para que a integração com OBS funcione a partir do GitHub Pages é necessário um relay WebSocket gratuito no Cloudflare Workers.
+
+### Deploy do relay (uma vez só)
+
+1. Crie uma conta em [cloudflare.com](https://cloudflare.com) se não tiver
+2. Instale o Wrangler:
+   ```sh
+   npm install -g wrangler
+   wrangler login
+   ```
+3. Entre na pasta e faça o deploy:
+   ```sh
+   cd relay
+   npm install
+   npm run deploy
+   ```
+4. Copie a URL gerada (ex: `wss://cornometro-relay.SEU_NOME.workers.dev`)
+5. No app, abra **OBS Integration → Via Relay** e cole a URL
+
+### Bridge local (quem usa o OBS roda isso)
+
+```sh
+cd obs-bridge
+npm install
+node obs-bridge.js <codigo-da-sala> [senha-obs]
+```
+
+O código da sala aparece no app em **OBS Integration → Via Relay → Código da sala**.
+
+### Fluxo completo
+
+```
+OBS → obs-bridge.js (local) → Cloudflare Worker (relay) → Browser (GitHub Pages)
+```
 
 ---
 
